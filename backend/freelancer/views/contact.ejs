@@ -1,0 +1,10 @@
+<%- include('partials/head') %>
+<h1>Contact</h1>
+<% if (sent) { %><p>Mesajınız alındı.</p><% } %>
+<form action="/contact" method="POST">
+  <input name="name" placeholder="Ad" required>
+  <input name="email" type="email" placeholder="E-posta" required>
+  <textarea name="message" rows="5" placeholder="Mesaj" required></textarea>
+  <button>Gönder</button>
+</form>
+<%- include('partials/foot') %>
