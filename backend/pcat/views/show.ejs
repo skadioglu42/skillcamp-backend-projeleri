@@ -1,0 +1,7 @@
+<%- include('partials/head') %>
+<h1><%= item.title %></h1>
+<img class="full" src="<%= item.image %>" alt="">
+<p><%= item.description %></p>
+<a class="button" href="/items/<%= item._id %>/edit">Edit</a>
+<form class="inline" action="/items/<%= item._id %>?_method=DELETE" method="POST"><button>Delete</button></form>
+<%- include('partials/foot') %>

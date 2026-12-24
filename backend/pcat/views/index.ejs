@@ -1,0 +1,10 @@
+<%- include('partials/head') %>
+<h1>Photos</h1>
+<div class="grid">
+<% items.forEach(item => { %>
+  <a class="card" href="/items/<%= item._id %>"><img src="<%= item.image %>" alt=""><h3><%= item.title %></h3></a>
+<% }) %>
+</div>
+<% if (!items.length) { %><p>Henüz kayıt yok.</p><% } %>
+<p><% for (let i = 1; i <= pages; i++) { %><a href="/?page=<%= i %>"><%= i === page ? '[' + i + ']' : i %></a> <% } %></p>
+<%- include('partials/foot') %>
