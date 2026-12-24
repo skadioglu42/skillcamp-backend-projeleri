@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixtures Furniture</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav><a href="/">Fixtures Furniture</a><span><a href="/about">About</a><a href="/furniture">Furnitures</a><a href="/contact">Contact</a><% if (user && user.role === "admin") { %><a href="/admin">Admin</a><% } %>
+<% if (user) { %><form class="inline" action="/logout" method="POST"><button>Çıkış (<%= user.name %>)</button></form>
+<% } else { %><a href="/login">Login</a><a href="/register">Register</a><% } %></span></nav>
+<main>
