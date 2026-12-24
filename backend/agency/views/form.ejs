@@ -1,0 +1,9 @@
+<%- include('partials/head') %>
+<h1><%= item ? 'Edit' : 'Add' %></h1>
+<form action="<%= item ? '/items/' + item._id + '?_method=PUT' : '/items' %>" method="POST" enctype="multipart/form-data">
+  <input name="title" placeholder="Başlık" value="<%= item ? item.title : '' %>" required>
+  <textarea name="description" rows="5" placeholder="Açıklama" required><%= item ? item.description : '' %></textarea>
+  <input type="file" name="image" accept="image/*" <%= item ? '' : 'required' %>>
+  <button>Kaydet</button>
+</form>
+<%- include('partials/foot') %>
