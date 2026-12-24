@@ -1,0 +1,13 @@
+<%- include('partials/head') %>
+<h1>Furnitures</h1>
+<form action="/furniture" method="GET">
+  <input name="search" placeholder="Ara" value="<%= search %>">
+  <select name="category"><option value="">Tüm kategoriler</option><% categories.forEach(c => { %><option <%= c === category ? 'selected' : '' %>><%= c %></option><% }) %></select>
+  <button>Filtrele</button>
+</form>
+<% items.forEach(i => { %>
+  <article><h3><%= i.name %> — <%= i.price %> TL</h3><small><%= i.category %></small><p><%= i.description %></p>
+  <% if (i.reservedBy) { %><em>Rezerve</em>
+  <% } else if (user && user.role === 'member') { %><form action="/furniture/<%= i._id %>/reserve" method="POST"><button>Reserve</button></form><% } %></article>
+<% }) %>
+<%- include('partials/foot') %>

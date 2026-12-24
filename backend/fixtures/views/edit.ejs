@@ -1,0 +1,5 @@
+<%- include('partials/head') %>
+<h1>Düzenle</h1>
+<% const v = item %>
+<form action="/admin/furniture/<%= item._id %>?_method=PUT" method="POST"><input name="name" placeholder="Ad" value="<%= v.name || '' %>" required><input name="category" placeholder="Kategori" value="<%= v.category || '' %>" required><input name="price" type="number" min="0" step="0.01" placeholder="Fiyat" value="<%= v.price ?? '' %>" required><textarea name="description" placeholder="Açıklama"><%= v.description || '' %></textarea><button>Kaydet</button></form>
+<%- include('partials/foot') %>
