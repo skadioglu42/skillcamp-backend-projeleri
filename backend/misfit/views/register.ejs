@@ -1,0 +1,12 @@
+<%- include('partials/head') %>
+<h1>Register</h1>
+<% if (error) { %><p class="error"><%= error %></p><% } %>
+<form action="/register" method="POST">
+  <input name="name" placeholder="Ad" required>
+  <input name="email" type="email" placeholder="E-posta" required>
+  <input name="password" type="password" minlength="6" placeholder="Şifre" required>
+  <label><input type="radio" name="role" value="member" checked> Üye</label>
+  <label><input type="radio" name="role" value="trainer"> Eğitmen</label>
+  <button>Kayıt ol</button>
+</form>
+<%- include('partials/foot') %>

@@ -1,0 +1,4 @@
+<%- include('partials/head') %>
+<h1>Antrenmanı düzenle</h1>
+<form action="/workouts/<%= workout._id %>?_method=PUT" method="POST"><input name="title" value="<%= workout.title %>" required><textarea name="description" required><%= workout.description %></textarea><button>Kaydet</button></form>
+<%- include('partials/foot') %>

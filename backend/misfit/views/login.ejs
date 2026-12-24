@@ -1,0 +1,9 @@
+<%- include('partials/head') %>
+<h1>Login</h1>
+<% if (error) { %><p class="error"><%= error %></p><% } %>
+<form action="/login" method="POST">
+  <input name="email" type="email" placeholder="E-posta" required>
+  <input name="password" type="password" placeholder="Şifre" required>
+  <button>Giriş</button>
+</form>
+<%- include('partials/foot') %>

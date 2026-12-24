@@ -1,0 +1,4 @@
+<%- include('partials/head') %>
+<h1>Trainers</h1>
+<ul><% trainers.forEach(t => { %><li><a href="/trainers/<%= t._id %>"><%= t.name %></a></li><% }) %></ul>
+<%- include('partials/foot') %>

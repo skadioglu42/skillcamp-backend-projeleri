@@ -1,0 +1,4 @@
+<%- include('partials/head') %>
+<h1><%= trainer.name %></h1>
+<ul><% workouts.forEach(w => { %><li><%= w.title %></li><% }) %></ul>
+<%- include('partials/foot') %>

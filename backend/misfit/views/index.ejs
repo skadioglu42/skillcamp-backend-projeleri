@@ -1,0 +1,8 @@
+<%- include('partials/head') %>
+<h1>Antrenmanlar</h1>
+<% workouts.forEach(w => { %>
+  <article><h3><%= w.title %></h3><p><%= w.description %></p><small>Eğitmen: <%= w.trainer?.name %></small>
+  <% if (user && user.role === 'member') { %><form action="/workouts/<%= w._id %>/enroll" method="POST"><button>Antrenmanı al</button></form><% } %>
+  </article>
+<% }) %>
+<%- include('partials/foot') %>

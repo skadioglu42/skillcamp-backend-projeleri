@@ -1,0 +1,15 @@
+<%- include('partials/head') %>
+<h1>Dashboard</h1>
+<% workouts.forEach(w => { %>
+  <article><h3><%= w.title %></h3><p><%= w.description %></p>
+  <% if (user.role === 'trainer') { %>
+    <small>Üyeler: <%= w.members.map(m => m.name).join(', ') || '-' %></small><br>
+    <a href="/workouts/<%= w._id %>/edit">Düzenle</a>
+    <form class="inline" action="/workouts/<%= w._id %>?_method=DELETE" method="POST"><button>Sil</button></form>
+  <% } %></article>
+<% }) %>
+<% if (user.role === 'trainer') { %>
+<h2>Yeni antrenman</h2>
+<form action="/workouts" method="POST"><input name="title" placeholder="Başlık" required><textarea name="description" placeholder="Açıklama" required></textarea><button>Ekle</button></form>
+<% } %>
+<%- include('partials/foot') %>
