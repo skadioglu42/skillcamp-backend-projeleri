@@ -1,0 +1,10 @@
+<%- include('partials/_head') %>
+<%- include('partials/_navigation') %>
+<h1><%= post.title %></h1>
+<small><%= post.dateCreated.toLocaleDateString('tr-TR') %></small>
+<p><%= post.detail %></p>
+<a class="button" href="/posts/<%= post._id %>/edit">UPDATE</a>
+<form action="/posts/<%= post._id %>?_method=DELETE" method="POST" style="display:inline">
+  <button type="submit">DELETE</button>
+</form>
+<%- include('partials/_footer') %>

@@ -1,0 +1,9 @@
+<%- include('partials/_head') %>
+<%- include('partials/_navigation') %>
+<h1>Yazıyı Güncelle</h1>
+<form action="/posts/<%= post._id %>?_method=PUT" method="POST">
+  <input name="title" value="<%= post.title %>" required>
+  <textarea name="detail" rows="8" required><%= post.detail %></textarea>
+  <button type="submit">Güncelle</button>
+</form>
+<%- include('partials/_footer') %>

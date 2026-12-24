@@ -1,0 +1,11 @@
+<%- include('partials/_head') %>
+<%- include('partials/_navigation') %>
+<h1>Yazılar</h1>
+<% if (!posts.length) { %><p>Henüz yazı yok.</p><% } %>
+<% posts.forEach(post => { %>
+  <article>
+    <h2><a href="/posts/<%= post._id %>"><%= post.title %></a></h2>
+    <small><%= post.dateCreated.toLocaleDateString('tr-TR') %></small>
+  </article>
+<% }) %>
+<%- include('partials/_footer') %>

@@ -1,0 +1,9 @@
+<%- include('partials/_head') %>
+<%- include('partials/_navigation') %>
+<h1>Add New Post</h1>
+<form action="/posts" method="POST">
+  <input name="title" placeholder="Başlık" required>
+  <textarea name="detail" placeholder="İçerik" rows="8" required></textarea>
+  <button type="submit">Kaydet</button>
+</form>
+<%- include('partials/_footer') %>
